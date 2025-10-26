@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Tomily - Интернет-магазин</title>
+        <link rel="stylesheet" href="styles.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    </head>
+    <body>
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-top">
+                    <div class="logo">
+                        <h1>Tomily</h1>
+                        <span class="logo-subtitle">Ваш комфортный шопинг</span>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Поиск по товарам" class="search-input" />
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="header-actions">
+                        <button class="action-btn">
+                            <i class="fas fa-user"></i>
+                            <span>Войти</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-heart"></i>
+                            <span>Избранное</span>
+                        </button>
+                        <button class="action-btn" onclick="showComparison()">
+                            <i class="fas fa-balance-scale"></i>
+                            <span>Сравнить</span>
+                        </button>
+                        <button class="action-btn cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Корзина</span>
+                            <span class="cart-count">0</span>
+                        </button>
+                    </div>
+                </div>
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="#" class="nav-link">Женщинам</a></li>
+                        <li><a href="#" class="nav-link">Мужчинам</a></li>
+                        <li><a href="#" class="nav-link">Детям</a></li>
+                        <li><a href="#" class="nav-link">Дом и сад</a></li>
+                        <li><a href="#" class="nav-link">Красота</a></li>
+                        <li><a href="#" class="nav-link">Спорт</a></li>
+                        <li><a href="#" class="nav-link">Электроника</a></li>
+                        <li><a href="#" class="nav-link">Автотовары</a></li>
+                        <li><a href="#" class="nav-link">Книги</a></li>
+                        <li><a href="#" class="nav-link">Продукты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Breadcrumbs -->
+        <div class="breadcrumbs">
+            <div class="container">
+                <nav class="breadcrumb-nav">
+                    <a href="index.html">Главная</a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Hero Section -->
+                <section class="hero">
+                    <div class="hero-content">
+                        <h2>Добро пожаловать в Tomily</h2>
+                        <p>Найдите всё, что нужно для комфортной жизни</p>
+                        <button class="cta-btn">Начать покупки</button>
+                    </div>
+                    <div class="hero-image">
+                        <div class="hero-placeholder">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Categories -->
+                <section class="categories">
+                    <h3>Популярные категории</h3>
+                    <div class="categories-grid">
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-tshirt"></i>
+                            </div>
+                            <h4>Одежда</h4>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <h4>Электроника</h4>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h4>Дом и сад</h4>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <h4>Спорт</h4>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Products Section -->
+                <section class="products">
+                    <div class="section-header">
+                        <h3>Рекомендуемые товары</h3>
+                        <div class="filters">
+                            <select class="filter-select">
+                                <option>По популярности</option>
+                                <option>По цене</option>
+                                <option>По рейтингу</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be loaded here -->
+                    </div>
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be loaded here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>Покупателям</h4>
+                        <ul>
+                            <li><a href="#">Как сделать заказ</a></li>
+                            <li><a href="#">Способы оплаты</a></li>
+                            <li><a href="#">Доставка</a></li>
+                            <li><a href="#">Возврат товара</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Компания</h4>
+                        <ul>
+                            <li><a href="#">О нас</a></li>
+                            <li><a href="#">Вакансии</a></li>
+                            <li><a href="#">Контакты</a></li>
+                            <li><a href="#">Партнерам</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Поддержка</h4>
+                        <ul>
+                            <li><a href="#">Помощь</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Обратная связь</a></li>
+                            <li><a href="#">Статус заказа</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Контакты</h4>
+                        <p>8 (800) 123-45-67</p>
+                        <p>support@tomily.ru</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-vk"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Tomily. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Cart Modal -->
+        <div class="cart-modal" id="cartModal">
+            <div class="cart-content">
+                <div class="cart-header">
+                    <h3>Корзина</h3>
+                    <button class="close-cart">&times;</button>
+                </div>
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <span>Итого: <span id="cartTotal">0 ₽</span></span>
+                    </div>
+                    <button class="checkout-btn">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick View Modal -->
+        <div class="quick-view-modal" id="quickViewModal">
+            <div class="quick-view-content">
+                <div class="quick-view-header">
+                    <h3>Быстрый просмотр</h3>
+                    <button class="quick-view-close">&times;</button>
+                </div>
+                <div class="quick-view-body" id="quickViewBody">
+                    <!-- Quick view content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Modal -->
+        <div class="comparison-modal" id="comparisonModal">
+            <div class="comparison-content">
+                <div class="comparison-header">
+                    <h3>Сравнение товаров</h3>
+                    <button class="comparison-close">&times;</button>
+                </div>
+                <div class="comparison-body" id="comparisonBody">
+                    <!-- Comparison content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <script src="script.js"></script>
+    </body>
+</html>

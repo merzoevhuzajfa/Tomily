@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Профиль - Tomily</title>
+        <link rel="stylesheet" href="styles.css" />
+        <link rel="stylesheet" href="profile.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    </head>
+    <body>
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-top">
+                    <div class="logo">
+                        <h1><a href="index.html" style="color: inherit; text-decoration: none">Tomily</a></h1>
+                        <span class="logo-subtitle">Ваш комфортный шопинг</span>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Поиск по товарам" class="search-input" />
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="header-actions">
+                        <button class="action-btn active">
+                            <i class="fas fa-user"></i>
+                            <span>Профиль</span>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-heart"></i>
+                            <span>Избранное</span>
+                        </button>
+                        <button class="action-btn cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Корзина</span>
+                            <span class="cart-count">0</span>
+                        </button>
+                    </div>
+                </div>
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">Главная</a></li>
+                        <li><a href="#" class="nav-link">Женщинам</a></li>
+                        <li><a href="#" class="nav-link">Мужчинам</a></li>
+                        <li><a href="#" class="nav-link">Детям</a></li>
+                        <li><a href="#" class="nav-link">Дом и сад</a></li>
+                        <li><a href="#" class="nav-link">Красота</a></li>
+                        <li><a href="#" class="nav-link">Спорт</a></li>
+                        <li><a href="#" class="nav-link">Электроника</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Profile Main -->
+        <main class="profile-main">
+            <div class="container">
+                <div class="profile-layout">
+                    <!-- Sidebar -->
+                    <aside class="profile-sidebar">
+                        <div class="profile-info">
+                            <div class="profile-avatar">
+                                <img src="https://via.placeholder.com/100x100/667eea/ffffff?text=U" alt="Avatar" id="profileAvatar" />
+                                <button class="avatar-edit" onclick="editAvatar()">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            <h3 id="userName">Иван Иванов</h3>
+                            <p id="userEmail">ivan@example.com</p>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="stat-number">12</span>
+                                    <span class="stat-label">Заказов</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number">5</span>
+                                    <span class="stat-label">Отзывов</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <nav class="profile-nav">
+                            <ul>
+                                <li>
+                                    <a href="#personal" class="profile-nav-link active" onclick="showTab('personal')">
+                                        <i class="fas fa-user"></i> Личные данные
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#orders" class="profile-nav-link" onclick="showTab('orders')">
+                                        <i class="fas fa-shopping-bag"></i> Мои заказы
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#favorites" class="profile-nav-link" onclick="showTab('favorites')">
+                                        <i class="fas fa-heart"></i> Избранное
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#addresses" class="profile-nav-link" onclick="showTab('addresses')">
+                                        <i class="fas fa-map-marker-alt"></i> Адреса
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#reviews" class="profile-nav-link" onclick="showTab('reviews')">
+                                        <i class="fas fa-star"></i> Мои отзывы
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#settings" class="profile-nav-link" onclick="showTab('settings')">
+                                        <i class="fas fa-cog"></i> Настройки
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </aside>
+
+                    <!-- Content -->
+                    <div class="profile-content">
+                        <!-- Personal Data Tab -->
+                        <div class="tab-content active" id="personal">
+                            <div class="tab-header">
+                                <h2>Личные данные</h2>
+                                <button class="btn btn-primary" onclick="editPersonalData()">
+                                    <i class="fas fa-edit"></i> Редактировать
+                                </button>
+                            </div>
+
+                            <div class="form-section">
+                                <form id="personalForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="firstName">Имя</label>
+                                            <input type="text" id="firstName" name="firstName" value="Иван" readonly />
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="lastName">Фамилия</label>
+                                            <input type="text" id="lastName" name="lastName" value="Иванов" readonly />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="email">Email</label>
+                                        <input type="email" id="email" name="email" value="ivan@example.com" readonly />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="phone">Телефон</label>
+                                        <input type="tel" id="phone" name="phone" value="+7 (999) 123-45-67" readonly />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="birthDate">Дата рождения</label>
+                                        <input type="date" id="birthDate" name="birthDate" value="1990-01-01" readonly />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="gender">Пол</label>
+                                        <select id="gender" name="gender" disabled>
+                                            <option value="male" selected>Мужской</option>
+                                            <option value="female">Женский</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary" onclick="cancelEdit()" style="display: none">
+                                            Отмена
+                                        </button>
+                                        <button type="submit" class="btn btn-primary" style="display: none">Сохранить</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Orders Tab -->
+                        <div class="tab-content" id="orders">
+                            <div class="tab-header">
+                                <h2>Мои заказы</h2>
+                                <div class="order-filters">
+                                    <select class="filter-select" onchange="filterOrders(this.value)">
+                                        <option value="all">Все заказы</option>
+                                        <option value="pending">В обработке</option>
+                                        <option value="shipped">Отправлен</option>
+                                        <option value="delivered">Доставлен</option>
+                                        <option value="cancelled">Отменен</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="orders-list" id="ordersList">
+                                <!-- Orders will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Favorites Tab -->
+                        <div class="tab-content" id="favorites">
+                            <div class="tab-header">
+                                <h2>Избранное</h2>
+                                <button class="btn btn-secondary" onclick="clearFavorites()">
+                                    <i class="fas fa-trash"></i> Очистить все
+                                </button>
+                            </div>
+
+                            <div class="favorites-grid" id="favoritesGrid">
+                                <!-- Favorites will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Addresses Tab -->
+                        <div class="tab-content" id="addresses">
+                            <div class="tab-header">
+                                <h2>Адреса доставки</h2>
+                                <button class="btn btn-primary" onclick="addAddress()"><i class="fas fa-plus"></i> Добавить адрес</button>
+                            </div>
+
+                            <div class="addresses-list" id="addressesList">
+                                <!-- Addresses will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Reviews Tab -->
+                        <div class="tab-content" id="reviews">
+                            <div class="tab-header">
+                                <h2>Мои отзывы</h2>
+                            </div>
+
+                            <div class="reviews-list" id="reviewsList">
+                                <!-- Reviews will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Settings Tab -->
+                        <div class="tab-content" id="settings">
+                            <div class="tab-header">
+                                <h2>Настройки</h2>
+                            </div>
+
+                            <div class="settings-sections">
+                                <div class="settings-section">
+                                    <h3>Уведомления</h3>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" checked />
+                                            <span class="checkmark"></span>
+                                            Email уведомления
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" checked />
+                                            <span class="checkmark"></span>
+                                            SMS уведомления
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" />
+                                            <span class="checkmark"></span>
+                                            Push уведомления
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="settings-section">
+                                    <h3>Конфиденциальность</h3>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" checked />
+                                            <span class="checkmark"></span>
+                                            Показывать профиль в поиске
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" />
+                                            <span class="checkmark"></span>
+                                            Разрешить отзывы от других пользователей
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="settings-section">
+                                    <h3>Безопасность</h3>
+                                    <button class="btn btn-secondary" onclick="changePassword()">
+                                        <i class="fas fa-key"></i> Изменить пароль
+                                    </button>
+                                    <button class="btn btn-outline" onclick="logout()">
+                                        <i class="fas fa-sign-out-alt"></i> Выйти из аккаунта
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>Покупателям</h4>
+                        <ul>
+                            <li><a href="#">Как сделать заказ</a></li>
+                            <li><a href="#">Способы оплаты</a></li>
+                            <li><a href="#">Доставка</a></li>
+                            <li><a href="#">Возврат товара</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Компания</h4>
+                        <ul>
+                            <li><a href="#">О нас</a></li>
+                            <li><a href="#">Вакансии</a></li>
+                            <li><a href="#">Контакты</a></li>
+                            <li><a href="#">Партнерам</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Поддержка</h4>
+                        <ul>
+                            <li><a href="#">Помощь</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Обратная связь</a></li>
+                            <li><a href="#">Статус заказа</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Контакты</h4>
+                        <p>8 (800) 123-45-67</p>
+                        <p>support@tomily.ru</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-vk"></i></a>
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Tomily. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Cart Modal -->
+        <div class="cart-modal" id="cartModal">
+            <div class="cart-content">
+                <div class="cart-header">
+                    <h3>Корзина</h3>
+                    <button class="close-cart">&times;</button>
+                </div>
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <span>Итого: <span id="cartTotal">0 ₽</span></span>
+                    </div>
+                    <button class="checkout-btn">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+        <script src="profile.js"></script>
+    </body>
+</html>
